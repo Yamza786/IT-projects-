@@ -42,7 +42,8 @@ jobs:
         with:
           gradle-version: "8.9"
       - uses: reactivecircus/android-emulator-runner@v2
-        timeout-minutes: 20
+        # Cold API 35 emulator starts exceeded 20 minutes on the Ubuntu 22.04 runner.
+        timeout-minutes: 30
         with:
           api-level: 35
           target: google_apis
