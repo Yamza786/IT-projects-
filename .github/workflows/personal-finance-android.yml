@@ -42,8 +42,10 @@ jobs:
         with:
           gradle-version: "8.9"
       - uses: reactivecircus/android-emulator-runner@v2
-        # Cold API 35 emulator starts exceeded 20 minutes on the Ubuntu 22.04 runner.
+        # Linux runners lack KVM; Android Emulator requires TCG to allow software CPU emulation.
         timeout-minutes: 30
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_apis

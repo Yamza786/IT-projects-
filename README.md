@@ -49,9 +49,9 @@ The staged implementation plan, build order, requirements, dependencies, milesto
 
 ### Latest 30-project verification snapshot
 
-On 2026-11-03, GitHub Actions verified projects 1, 3–4, and 6–30, including tests, builds, and the service integrations defined by their workflows. Project 2's migration contract, unit tests, and debug APK build passed. Its Room instrumentation job ran on Ubuntu 22.04, but repeated ADB startup failures prevented the API 35 emulator from booting before the 20-minute step timeout; no instrumentation assertions ran. The step now allows 30 minutes for a cold emulator start, and the instrumentation result remains pending. Project 5's license-free C# game-rules harness passed; Unity Editor and player-build checks remain unverified because the repository has no `UNITY_LICENSE` secret.
+On 2026-11-03, GitHub Actions verified projects 1, 3–4, and 6–30, including tests, builds, and the service integrations defined by their workflows. Project 2's migration contract, unit tests, and debug APK build passed. On 2026-12-04, the Room instrumentation emulator failed to launch on Ubuntu 22.04 because the runner lacks hardware acceleration and the emulator requires TCG to allow software CPU emulation. The workflow now sets `ANDROID_I_WANT_MY_TCG=yes`; instrumentation is pending a rerun. Project 5's license-free C# game-rules harness passed; Unity Editor and player-build checks remain unverified because the repository has no `UNITY_LICENSE` secret.
 
-The latest Android workflow run is [here](https://github.com/Yamza786/IT-projects-/actions/runs/41624175075). The Unity rules harness and license-gated Editor/build jobs are in [Unity multiplayer verification](https://github.com/Yamza786/IT-projects-/actions/runs/40214667556). Android instrumentation needs a successful emulator boot; configure the repository `UNITY_LICENSE` secret to run Unity Editor and player checks.
+The latest Android workflow run is [here](https://github.com/Yamza786/IT-projects-/actions/runs/47400761559). The Unity rules harness and license-gated Editor/build jobs are in [Unity multiplayer verification](https://github.com/Yamza786/IT-projects-/actions/runs/40214667556). Configure the repository `UNITY_LICENSE` secret to run Unity Editor and player checks.
 
 ## Verify the portfolio workflows
 
