@@ -25,7 +25,7 @@ def require_api_token(token: str | None = Depends(api_token_header)) -> bool:
 
 @app.get("/")
 async def root():
-    return {"message": "FastAPI template is running"}
+    return {"message": "Welcome to the FastAPI template. Service is running."}
 
 
 @app.get("/health")
